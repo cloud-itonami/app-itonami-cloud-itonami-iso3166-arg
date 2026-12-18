@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteCatalogEntry } from './StatuteCatalogEntry.js';
-import type { MarketEntryActor } from './MarketEntryActor.js';
+import type { Iso3166ArgSchemeEntry } from './Iso3166ArgSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceEvidence {
+export namespace Iso3166ArgReceipt {
   export type PropertyKeys =
-    | 'collectedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'evidenceIncomplete'
-    | 'evidenceType'
-    | 'evidenceUrl'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasArEntity'
-    | 'requiresArEntity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<StatuteCatalogEntry>;
-    readonly collectingActor: $SingleLinkAccessor<MarketEntryActor>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ArgSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,30 +58,6 @@ export namespace ComplianceEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceIncomplete'
-     */
-    readonly evidenceIncomplete: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceType'
-     */
-    readonly evidenceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceUrl'
-     */
-    readonly evidenceUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -95,15 +70,39 @@ export namespace ComplianceEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'HasArEntity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasArEntity: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresArEntity'
+     *   display name: 'ReceiptId'
      */
-    readonly requiresArEntity: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ComplianceEvidence {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceEvidence, ComplianceEvidence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ArgReceipt, Iso3166ArgReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceEvidence.Props = keyof ComplianceEvidence.Props,
-  > = $Osdk.Instance<ComplianceEvidence, OPTIONS, K>;
+    K extends keyof Iso3166ArgReceipt.Props = keyof Iso3166ArgReceipt.Props,
+  > = $Osdk.Instance<Iso3166ArgReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceEvidence.Props = keyof ComplianceEvidence.Props,
+    K extends keyof Iso3166ArgReceipt.Props = keyof Iso3166ArgReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceEvidence extends $ObjectTypeDefinition {
+export interface Iso3166ArgReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceEvidence';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166ArgReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceEvidence.ObjectSet;
-    props: ComplianceEvidence.Props;
-    linksType: ComplianceEvidence.Links;
-    strictProps: ComplianceEvidence.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ComplianceEvidence';
-    description: 'A piece of evidence collected during market-entry compliance evaluation, including AR entity verification and spec-basis checks.';
-    displayName: 'Compliance Evidence';
+    objectSet: Iso3166ArgReceipt.ObjectSet;
+    props: Iso3166ArgReceipt.Props;
+    linksType: Iso3166ArgReceipt.Links;
+    strictProps: Iso3166ArgReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166ArgReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ARG.';
+    displayName: 'ISO3166-ARG Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ComplianceEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<StatuteCatalogEntry, false>;
-      collectingActor: $ObjectMetadata.Link<MarketEntryActor, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ArgSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CollectedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      collectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,30 +193,6 @@ export interface ComplianceEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceIncomplete'
-       */
-      evidenceIncomplete: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceType'
-       */
-      evidenceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceUrl'
-       */
-      evidenceUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,15 +205,39 @@ export interface ComplianceEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasArEntity'
+       *   display name: 'OntologyVerificationState'
        */
-      hasArEntity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresArEntity'
+       *   display name: 'ReceiptId'
        */
-      requiresArEntity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ComplianceEvidence extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceEvidence';
+    rid: 'ri.Iso3166ArgReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceEvidence = {
+export const Iso3166ArgReceipt = {
   type: 'object',
-  apiName: 'ComplianceEvidence',
+  apiName: 'Iso3166ArgReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceEvidence',
+    rid: 'ri.Iso3166ArgReceipt',
   },
-} satisfies ComplianceEvidence & { internalDoNotUseMetadata: { rid: string } } as ComplianceEvidence;
+} satisfies Iso3166ArgReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166ArgReceipt;
